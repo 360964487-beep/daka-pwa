@@ -1098,3 +1098,58 @@ body[data-bill-type="income"] {
     padding: 22px 18px !important;
   }
 }
+
+
+/* Compact ledger. Keep amounts aligned and controls on one row. */
+#bill .bill-wrap { grid-template-columns: 112px minmax(0, 1fr); column-gap: 8px; row-gap: 6px; }
+#bill .bill-sub-tabs { width: 112px; max-width: 100%; padding: 2px; }
+#bill .bill-sub-tabs .vt-btn,
+#bill > .topbar .view-tabs .vt-btn {
+  min-height: 30px; padding: 3px 6px; font-size: 12px;
+}
+#billYearView > .bill-head {
+  grid-template-columns: 28px max-content 28px minmax(0, 1fr);
+  align-items: center; gap: 2px;
+}
+#billYearView > .bill-head .cal-nav {
+  width: 28px; min-width: 28px; height: 34px; padding: 0;
+}
+#billYearView > .bill-head .cal-title { min-width: 0; font-size: 13px; }
+#billYearView > .bill-head .bill-head-sum {
+  margin: 0; padding: 0; gap: 3px; flex-wrap: wrap; justify-content: flex-end;
+}
+#billYearView > .bill-head .bill-head-sum .hs-amt { font-size: 13px; }
+#bill .bill-card { padding: 0; border-radius: 10px; }
+#bill .bill-row {
+  min-height: 36px; padding: 5px 10px; gap: 6px; line-height: 1.3;
+}
+#bill .bill-row .br-name,
+#bill .bill-row.month-row .br-name { font-size: 14px; }
+#bill .bill-row .br-amt { font-size: 15px; }
+#billYearRows .br-name .br-sub {
+  display: inline; margin: 0 0 0 5px; font-size: 11px;
+}
+#billYearRows .month-row::after { margin-left: 2px; font-size: 12px; }
+#billFixedRows .bill-fixed-entry { gap: 4px; }
+#billFixedRows .bill-fixed-entry .br-sub { display: none; }
+#billFixedRows .bill-reorder-controls {
+  flex: 0 0 auto; width: auto; flex-direction: row; gap: 0;
+}
+#billFixedRows .bill-reorder-btn {
+  width: 30px; min-width: 30px; height: 32px; min-height: 32px; flex: 0 0 30px;
+}
+#billFixedRows .bill-reorder-btn svg { width: 16px; height: 16px; }
+#bill .bill-row .br-del { width: 30px; min-width: 30px; height: 32px; min-height: 32px; padding: 0; }
+#bill .bill-fixed-hint { margin: 2px 0 6px; font-size: 12px; line-height: 1.4; }
+#bill .bill-empty { padding: 12px 8px; }
+#bill .inline-add-form { margin-top: 10px; padding: 10px; border-radius: 10px; }
+#bill .inline-add-form .bill-editor-title { margin-bottom: 6px; font-size: 14px; }
+#bill .bill-editor-actions { margin-top: 6px; }
+#bill .bill-month-head { margin-bottom: 6px; }
+@media (max-width: 360px) {
+  #bill .bill-wrap { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  #bill .bill-sub-tabs { grid-column: 1; grid-row: 1; }
+  #billYearView > .bill-head { grid-column: 1; grid-row: 2; }
+  #billYearView > .bill-card { grid-row: 3; }
+  #bill .bill-row { padding-inline: 7px; }
+}
